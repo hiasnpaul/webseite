@@ -1,0 +1,10 @@
+// Konfiguration für Cloudflare Workers:
+// Die Webseite besteht nur aus statischen Dateien (HTML und CSS),
+// die im Ordner "public" liegen und von dort ausgeliefert werden.
+{
+  "name": "webseite",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./public"
+  }
+}

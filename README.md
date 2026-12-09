@@ -2,7 +2,7 @@
 
 Einfache Webseite (HTML5 + CSS3).
 
-- `index.html` – Inhalt und Struktur
-- `style.css` – Design und Responsive Layout
+- `public/index.html` – Inhalt und Struktur
+- `public/style.css` – Design und Responsive Layout
 
-Zum Ansehen `index.html` im Browser öffnen.
+Zum Ansehen `public/index.html` im Browser öffnen.
