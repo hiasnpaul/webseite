@@ -1,0 +1,802 @@
+/* ==========================================================================
+   AutoFix – Kfz-Meisterwerkstatt
+   Stylesheet für alle Seiten (Startseite, Impressum, Datenschutz)
+
+   Aufbau dieser Datei:
+   1. Schriften (lokal eingebunden, keine externen Dienste)
+   2. Farben und Grundwerte (CSS-Variablen)
+   3. Grundlayout
+   4. Kopfbereich mit Navigation
+   5. Buttons
+   6. Startbereich (Hero)
+   7. Über uns
+   8. Leistungen
+   9. Kontakt
+   10. Fußzeile
+   11. Unterseiten (Impressum, Datenschutz)
+   12. Größere Bildschirme (Tablet, Desktop)
+   ========================================================================== */
+
+
+/* 1. Schriften ------------------------------------------------------------
+   Barlow und Barlow Condensed liegen im Ordner fonts/ (Lizenz: SIL OFL).
+   font-display: swap zeigt den Text sofort in einer Ersatzschrift an,
+   bis die Schrift geladen ist. */
+
+@font-face {
+  font-family: "Barlow";
+  src: url("fonts/barlow-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Barlow";
+  src: url("fonts/barlow-latin-600-normal.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Barlow Condensed";
+  src: url("fonts/barlow-condensed-latin-600-normal.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Barlow Condensed";
+  src: url("fonts/barlow-condensed-latin-700-normal.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+
+/* 2. Farben und Grundwerte ------------------------------------------------
+   Alle Farben stehen hier an einer Stelle. Wer eine Farbe ändern will,
+   ändert sie nur hier. */
+
+:root {
+  --blau-dunkel: #0b1a30;   /* Hintergrund Kopf, Startbereich, Fußzeile */
+  --blau: #13294b;          /* Hintergrund Kontaktbereich */
+  --blau-hell: #1f3d6b;     /* Linien und Flächen auf dunklem Grund */
+  --orange: #ff7a1a;        /* Akzentfarbe für Buttons und Details */
+  --orange-text: #b34700;   /* dunkleres Orange für Text auf Weiß (besser lesbar) */
+  --weiss: #ffffff;
+  --grau-hell: #f1f4f8;     /* heller Hintergrund für den Leistungsbereich */
+  --grau-linie: #d6dde7;
+  --text: #16243a;          /* normale Textfarbe auf hellem Grund */
+  --text-leise: #4a5a72;    /* Nebentexte auf hellem Grund */
+  --text-hell: #c3cddc;     /* Nebentexte auf dunklem Grund */
+
+  --schrift-text: "Barlow", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --schrift-titel: "Barlow Condensed", "Arial Narrow", "Segoe UI", system-ui, sans-serif;
+
+  --radius: 14px;           /* Rundung für Karten */
+  --radius-button: 999px;   /* ganz abgerundete Buttons */
+  --breite: 72rem;          /* maximale Inhaltsbreite */
+}
+
+
+/* 3. Grundlayout ----------------------------------------------------------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Wer in den Systemeinstellungen weniger Bewegung wünscht,
+   bekommt kein weiches Scrollen und keine Animationen. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+  }
+}
+
+body {
+  margin: 0;
+  font-family: var(--schrift-text);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  color: var(--text);
+  background: var(--weiss);
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+}
+
+/* Sichtbarer Rahmen, wenn man mit der Tastatur (Tab-Taste) navigiert */
+:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Innerer Container: begrenzt die Breite und sorgt für Seitenabstand */
+.container {
+  width: 100%;
+  max-width: var(--breite);
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+/* Abschnitte bekommen Abstand nach oben und unten */
+.abschnitt {
+  padding: 4.5rem 0;
+  /* Damit Überschriften beim Springen per Menü nicht unter dem Kopf verschwinden */
+  scroll-margin-top: 5rem;
+}
+
+/* Kleine Zeile über Überschriften, z. B. „Über uns“ */
+.dachzeile {
+  margin: 0 0 0.5rem;
+  font-family: var(--schrift-titel);
+  font-weight: 600;
+  font-size: 1rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--orange-text);
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--schrift-titel);
+  font-weight: 700;
+  line-height: 1.05;
+  margin: 0;
+}
+
+h2 {
+  font-size: clamp(2.2rem, 6vw, 3.4rem);
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+}
+
+/* Link zum Überspringen der Navigation (nur sichtbar mit der Tastatur) */
+.springen {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 100;
+  padding: 0.6rem 1rem;
+  background: var(--orange);
+  color: var(--blau-dunkel);
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: 8px;
+}
+
+.springen:focus {
+  top: 1rem;
+}
+
+
+/* 4. Kopfbereich mit Navigation ------------------------------------------ */
+
+.kopf {
+  background: var(--blau-dunkel);
+  color: var(--weiss);
+  border-bottom: 1px solid var(--blau-hell);
+  z-index: 50;
+}
+
+.kopf-innen {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  padding-top: 0.9rem;
+  padding-bottom: 0.9rem;
+}
+
+/* Firmenname als Schriftzug (Platzhalter, bis das Logo da ist) */
+.marke {
+  display: inline-flex;
+  flex-direction: column;
+  text-decoration: none;
+  line-height: 1;
+}
+
+.marke-name {
+  font-family: var(--schrift-titel);
+  font-weight: 700;
+  font-size: 1.9rem;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+
+.marke-name span {
+  color: var(--orange);
+}
+
+.marke-zusatz {
+  margin-top: 0.25rem;
+  font-size: 0.78rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-hell);
+}
+
+.navigation ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.navigation a {
+  display: inline-block;
+  padding: 0.35rem 0;
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--weiss);
+  border-bottom: 2px solid transparent;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.navigation a:hover {
+  color: var(--orange);
+  border-bottom-color: var(--orange);
+}
+
+
+/* 5. Buttons ---------------------------------------------------------------
+   Abgerundete Buttons mit dezentem Hover-Effekt (leicht anheben). */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 3rem;
+  padding: 0.75rem 1.6rem;
+  font-family: var(--schrift-text);
+  font-size: 1.05rem;
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: var(--radius-button);
+  border: 2px solid transparent;
+  transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease, color 0.2s ease;
+}
+
+.button:hover {
+  transform: translateY(-2px);
+}
+
+.button svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  flex-shrink: 0;
+}
+
+/* Orange Hauptbutton – dunkle Schrift für guten Kontrast */
+.button-orange {
+  background: var(--orange);
+  color: var(--blau-dunkel);
+  box-shadow: 0 6px 18px rgba(255, 122, 26, 0.25);
+}
+
+.button-orange:hover {
+  background: #ff8f3d;
+  box-shadow: 0 10px 24px rgba(255, 122, 26, 0.35);
+}
+
+/* Umrandeter Button für dunklen Hintergrund */
+.button-rahmen {
+  border-color: rgba(255, 255, 255, 0.55);
+  color: var(--weiss);
+}
+
+.button-rahmen:hover {
+  border-color: var(--weiss);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+
+/* 6. Startbereich (Hero) ----------------------------------------------------
+   Statt eines Fotos: dunkelblauer Grund mit feinem Raster (wie ein
+   technischer Plan) und ein gezeichneter Drehzahlmesser als Schmuck. */
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  color: var(--weiss);
+  background-color: var(--blau-dunkel);
+  background-image:
+    radial-gradient(ellipse at 80% 30%, rgba(31, 61, 107, 0.9), transparent 60%),
+    linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: auto, 32px 32px, 32px 32px;
+}
+
+.hero-innen {
+  position: relative;
+  z-index: 1;
+  padding-top: 4rem;
+  padding-bottom: 4.5rem;
+}
+
+.hero-text {
+  max-width: 36rem;
+}
+
+.hero .dachzeile {
+  color: var(--orange);
+}
+
+.hero h1 {
+  font-size: clamp(3rem, 13vw, 6.2rem);
+  text-transform: uppercase;
+  letter-spacing: 0.005em;
+  line-height: 0.95;
+}
+
+/* Das Wort „besten“ wird orange hervorgehoben */
+.hero h1 em {
+  font-style: normal;
+  color: var(--orange);
+}
+
+.hero-einleitung {
+  margin: 1.5rem 0 2rem;
+  font-size: 1.15rem;
+  color: var(--text-hell);
+  max-width: 32rem;
+}
+
+.hero-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+}
+
+/* Drehzahlmesser: auf dem Handy blass im Hintergrund, am Desktop rechts */
+.hero-tacho {
+  position: absolute;
+  z-index: 0;
+  right: -11rem;
+  top: -4rem;
+  width: 24rem;
+  height: 24rem;
+  opacity: 0.3;
+  pointer-events: none;
+}
+
+/* Schmaler Streifen in Orange und Dunkelblau (wie eine Markierung in der Werkstatt) */
+.streifen {
+  height: 12px;
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--orange) 0 16px,
+    var(--blau-dunkel) 16px 32px
+  );
+}
+
+
+/* 7. Über uns ------------------------------------------------------------- */
+
+.ueber-raster {
+  display: grid;
+  gap: 2.5rem;
+}
+
+.ueber-text p {
+  margin: 1.25rem 0 0;
+  max-width: 38rem;
+}
+
+/* Kasten „Auf einen Blick“ */
+.blick {
+  align-self: start;
+  padding: 1.75rem;
+  border-radius: var(--radius);
+  background: var(--grau-hell);
+  border-left: 6px solid var(--orange);
+}
+
+.blick h3 {
+  font-size: 1.5rem;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+
+.blick dl {
+  margin: 0;
+  display: grid;
+  gap: 0.9rem;
+}
+
+.blick dt {
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-leise);
+}
+
+.blick dd {
+  margin: 0.1rem 0 0;
+  font-weight: 600;
+}
+
+.blick a {
+  text-decoration-color: var(--orange);
+  text-underline-offset: 3px;
+}
+
+.blick a:hover {
+  color: var(--orange-text);
+}
+
+
+/* 8. Leistungen ------------------------------------------------------------ */
+
+.leistungen {
+  background: var(--grau-hell);
+}
+
+.leistungen-kopf {
+  max-width: 40rem;
+  margin-bottom: 2.5rem;
+}
+
+.leistungen-kopf p {
+  margin: 1rem 0 0;
+  color: var(--text-leise);
+}
+
+.karten {
+  display: grid;
+  gap: 1.1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.karte {
+  position: relative;
+  padding: 1.75rem 1.5rem 1.6rem;
+  background: var(--weiss);
+  border-radius: var(--radius);
+  border: 1px solid var(--grau-linie);
+  border-bottom: 4px solid var(--grau-linie);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+/* Dezenter Hover-Effekt: Karte hebt sich leicht, unterer Rand wird orange */
+.karte:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 30px rgba(11, 26, 48, 0.1);
+  border-bottom-color: var(--orange);
+}
+
+.karte-nummer {
+  position: absolute;
+  top: 1.2rem;
+  right: 1.4rem;
+  font-family: var(--schrift-titel);
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: var(--text-leise);
+}
+
+.karte-symbol {
+  display: grid;
+  place-items: center;
+  width: 3.4rem;
+  height: 3.4rem;
+  margin-bottom: 1.1rem;
+  border-radius: 12px;
+  background: var(--blau-dunkel);
+  color: var(--orange);
+}
+
+.karte-symbol svg {
+  width: 1.9rem;
+  height: 1.9rem;
+}
+
+.karte h3 {
+  font-size: 1.65rem;
+  text-transform: uppercase;
+}
+
+.karte p {
+  margin: 0.6rem 0 0;
+  color: var(--text-leise);
+}
+
+
+/* 9. Kontakt ----------------------------------------------------------------- */
+
+.kontakt {
+  background: var(--blau);
+  color: var(--weiss);
+}
+
+.kontakt .dachzeile {
+  color: var(--orange);
+}
+
+.kontakt-einleitung {
+  margin: 1rem 0 2.25rem;
+  color: var(--text-hell);
+  max-width: 34rem;
+}
+
+.kontakt-liste {
+  display: grid;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Jede Kontaktmöglichkeit ist eine große, klickbare Fläche */
+.kontakt-link {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  height: 100%;
+  padding: 1.25rem 1.35rem;
+  text-decoration: none;
+  border-radius: var(--radius);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--blau-hell);
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.kontakt-link:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: var(--orange);
+  transform: translateY(-2px);
+}
+
+.kontakt-symbol {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  background: var(--orange);
+  color: var(--blau-dunkel);
+}
+
+.kontakt-symbol svg {
+  width: 1.4rem;
+  height: 1.4rem;
+}
+
+.kontakt-art {
+  display: block;
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-hell);
+}
+
+.kontakt-wert {
+  display: block;
+  font-size: 1.2rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+
+/* 10. Fußzeile ------------------------------------------------------------- */
+
+.fuss {
+  background: var(--blau-dunkel);
+  color: var(--text-hell);
+  font-size: 0.95rem;
+}
+
+.fuss-innen {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  padding-top: 1.75rem;
+  padding-bottom: 1.75rem;
+}
+
+.fuss p {
+  margin: 0;
+}
+
+.fuss ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fuss a {
+  color: var(--weiss);
+  text-underline-offset: 3px;
+}
+
+.fuss a:hover {
+  color: var(--orange);
+}
+
+
+/* 11. Unterseiten (Impressum, Datenschutz) --------------------------------- */
+
+.unterseite {
+  padding: 3.5rem 0 4.5rem;
+}
+
+.unterseite .container {
+  max-width: 46rem;
+}
+
+.unterseite h1 {
+  font-size: clamp(2.4rem, 8vw, 3.6rem);
+  text-transform: uppercase;
+  margin-bottom: 2rem;
+}
+
+.unterseite h2 {
+  font-size: 1.5rem;
+  margin: 2.25rem 0 0.5rem;
+}
+
+.unterseite p,
+.unterseite ul {
+  margin: 0.5rem 0 0;
+}
+
+.unterseite a {
+  color: var(--orange-text);
+  text-underline-offset: 3px;
+}
+
+.unterseite a:hover {
+  color: var(--text);
+}
+
+.angaben {
+  margin: 0;
+  display: grid;
+  gap: 0.2rem 1.5rem;
+}
+
+.angaben dt {
+  margin-top: 1rem;
+  font-weight: 600;
+}
+
+.angaben dd {
+  margin: 0;
+}
+
+/* Fehlende Angaben werden auffällig gelb markiert, damit sie nicht vergessen werden */
+.fehlt {
+  display: inline-block;
+  padding: 0 0.35rem;
+  background: #fff3b0;
+  border: 1px dashed #b58900;
+  border-radius: 4px;
+  color: #5c4400;
+  font-weight: 600;
+}
+
+.zurueck {
+  display: inline-block;
+  margin-top: 2.5rem;
+  font-weight: 600;
+}
+
+
+/* 12. Größere Bildschirme --------------------------------------------------- */
+
+/* ab ca. 600 px Breite (große Handys quer, Tablets) */
+@media (min-width: 37.5em) {
+  .karten {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* die fünfte Karte nimmt die ganze Breite ein */
+  .karte:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .kontakt-liste {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .kontakt-liste li:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+/* ab ca. 768 px Breite: Kopfbereich bleibt beim Scrollen oben stehen */
+@media (min-width: 48em) {
+  .kopf {
+    position: sticky;
+    top: 0;
+  }
+
+  .abschnitt {
+    padding: 6rem 0;
+  }
+
+  .hero-innen {
+    padding-top: 7rem;
+    padding-bottom: 7.5rem;
+  }
+
+  .hero-tacho {
+    right: -4rem;
+    top: 50%;
+    width: 34rem;
+    height: 34rem;
+    transform: translateY(-50%);
+    opacity: 0.9;
+  }
+
+  .ueber-raster {
+    grid-template-columns: 1.4fr 1fr;
+    gap: 4rem;
+  }
+}
+
+/* ab ca. 1024 px Breite (Desktop) */
+@media (min-width: 64em) {
+  /* 6 Spalten: oben drei Karten, unten zwei breitere Karten */
+  .karten {
+    grid-template-columns: repeat(6, 1fr);
+  }
+
+  .karte {
+    grid-column: span 2;
+  }
+
+  .karte:nth-child(4),
+  .karte:last-child {
+    grid-column: span 3;
+  }
+
+  .kontakt-liste {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .kontakt-liste li:last-child {
+    grid-column: auto;
+  }
+
+  .hero-tacho {
+    right: 2%;
+    width: 38rem;
+    height: 38rem;
+  }
+}
