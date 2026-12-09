@@ -1,11 +1,11 @@
 // Konfiguration für Cloudflare Workers:
 // Die Webseite besteht nur aus statischen Dateien (HTML und CSS),
-// die im Ordner "public" liegen und von dort ausgeliefert werden.
+// die im Ordner "kunden" liegen (z. B. kunden/autofix/ -> /autofix/).
 {
   "name": "webseite",
   "compatibility_date": "2026-12-01",
   "assets": {
-    "directory": "./public"
+    "directory": "./kunden"
   },
   // Wird für die Vorschau-Versionen bei Pull Requests benötigt (darf leer sein)
   "previews": {}
