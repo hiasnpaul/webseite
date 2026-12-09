@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <!-- Grundeinstellungen der Seite -->
+    <meta charset="UTF-8">
+    <!-- Sorgt dafür, dass die Seite auf Smartphones richtig skaliert wird -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AutoFix – Ihre Kfz-Meisterwerkstatt in Innsbruck. Inspektion, Reifenwechsel, Ölwechsel, Bremsenservice und Fahrzeugdiagnose.">
+    <title>AutoFix – Kfz-Meisterwerkstatt Innsbruck</title>
+
+    <!-- Schriftart "Poppins" von Google Fonts (klar und modern) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <!-- Unsere eigene CSS-Datei -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- =====================================================
+         KOPFBEREICH: Logo, Firmenname und Navigation
+         ===================================================== -->
+    <header class="header">
+        <div class="container header-inner">
+
+            <!-- Logo + Firmenname (Klick führt zurück nach oben) -->
+            <a href="#start" class="logo">
+                <!-- Einfaches Logo als SVG-Grafik (Schraubenschlüssel im Kreis) -->
+                <svg class="logo-icon" viewBox="0 0 48 48" aria-hidden="true">
+                    <circle cx="24" cy="24" r="22" fill="#f97316"/>
+                    <path d="M31.5 13.5a7 7 0 0 0-8.8 8.8l-9.2 9.2a2.5 2.5 0 0 0 3.5 3.5l9.2-9.2a7 7 0 0 0 8.8-8.8l-4 4-3.5-.5-.5-3.5z"
+                          fill="#ffffff"/>
+                </svg>
+                <span class="logo-text">
+                    Auto<span class="highlight">Fix</span>
+                    <small>Kfz-Meisterwerkstatt</small>
+                </span>
+            </a>
+
+            <!-- Hauptnavigation: Links springen zu den Abschnitten -->
+            <nav class="nav" aria-label="Hauptnavigation">
+                <a href="#ueber-uns">Über uns</a>
+                <a href="#leistungen">Leistungen</a>
+                <a href="#kontakt" class="btn btn-small">Kontakt</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- =====================================================
+             1. STARTSEITE (Hero-Bereich mit Hintergrundbild)
+             ===================================================== -->
+        <section id="start" class="hero">
+            <div class="container hero-content">
+                <p class="hero-tag">Ihre Kfz-Meisterwerkstatt in Innsbruck</p>
+                <h1>Ihr Auto in besten Händen</h1>
+                <p class="hero-text">
+                    Herzlich willkommen bei AutoFix! Ob Inspektion, Reparatur oder
+                    Reifenwechsel – wir kümmern uns zuverlässig, schnell und zu fairen
+                    Preisen um Ihr Fahrzeug. Damit Sie sicher und sorgenfrei unterwegs sind.
+                </p>
+                <!-- Zwei Buttons: Hauptaktion und Nebenaktion -->
+                <div class="hero-buttons">
+                    <a href="#kontakt" class="btn">Termin anfragen</a>
+                    <a href="#leistungen" class="btn btn-outline">Unsere Leistungen</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             2. ÜBER UNS
+             ===================================================== -->
+        <section id="ueber-uns" class="section">
+            <div class="container about">
+
+                <!-- Linke Spalte: Text -->
+                <div class="about-text">
+                    <h2 class="section-title">Über uns</h2>
+                    <p>
+                        AutoFix ist eine familiengeführte Kfz-Meisterwerkstatt im Herzen von
+                        Innsbruck. Seit über 20 Jahren betreuen wir Fahrzeuge aller Marken –
+                        vom Kleinwagen bis zum Familien-Van.
+                    </p>
+                    <p>
+                        Unser Team besteht aus erfahrenen Kfz-Meistern und Mechanikern, die
+                        sich regelmäßig weiterbilden und mit moderner Werkstatttechnik arbeiten.
+                        Ehrliche Beratung, transparente Preise und saubere Arbeit sind für uns
+                        selbstverständlich.
+                    </p>
+                </div>
+
+                <!-- Rechte Spalte: Zahlen und Fakten -->
+                <div class="about-facts">
+                    <div class="fact">
+                        <span class="fact-number">20+</span>
+                        <span class="fact-label">Jahre Erfahrung</span>
+                    </div>
+                    <div class="fact">
+                        <span class="fact-number">6</span>
+                        <span class="fact-label">Fachkräfte im Team</span>
+                    </div>
+                    <div class="fact">
+                        <span class="fact-number">2</span>
+                        <span class="fact-label">Kfz-Meister</span>
+                    </div>
+                    <div class="fact">
+                        <span class="fact-number">100&nbsp;%</span>
+                        <span class="fact-label">Alle Marken</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             3. UNSERE LEISTUNGEN (Karten im Raster)
+             ===================================================== -->
+        <section id="leistungen" class="section section-light">
+            <div class="container">
+                <h2 class="section-title center">Unsere Leistungen</h2>
+                <p class="section-intro">
+                    Alles rund um Ihr Fahrzeug – fachgerecht und aus einer Hand.
+                </p>
+
+                <!-- Raster mit den einzelnen Leistungs-Karten -->
+                <div class="services">
+
+                    <article class="card">
+                        <div class="card-icon" aria-hidden="true">🔧</div>
+                        <h3>Inspektion und Wartung</h3>
+                        <p>Regelmäßige Inspektion nach Herstellervorgaben – für Werterhalt, Sicherheit und Garantie.</p>
+                    </article>
+
+                    <article class="card">
+                        <div class="card-icon" aria-hidden="true">🛞</div>
+                        <h3>Reifenwechsel</h3>
+                        <p>Saisonaler Reifenwechsel inklusive Auswuchten und Kontrolle von Profil und Luftdruck.</p>
+                    </article>
+
+                    <article class="card">
+                        <div class="card-icon" aria-hidden="true">🛢️</div>
+                        <h3>Ölwechsel</h3>
+                        <p>Schneller Ölwechsel mit hochwertigem Markenöl und neuem Ölfilter.</p>
+                    </article>
+
+                    <article class="card">
+                        <div class="card-icon" aria-hidden="true">🛑</div>
+                        <h3>Bremsenservice</h3>
+                        <p>Prüfung und Erneuerung von Bremsbelägen, Bremsscheiben und Bremsflüssigkeit.</p>
+                    </article>
+
+                    <article class="card">
+                        <div class="card-icon" aria-hidden="true">💻</div>
+                        <h3>Fahrzeugdiagnose</h3>
+                        <p>Computergestützte Fehlersuche – wir finden die Ursache schnell und zuverlässig.</p>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             4. KONTAKT (Kontaktdaten + Formular)
+             ===================================================== -->
+        <section id="kontakt" class="section">
+            <div class="container">
+                <h2 class="section-title center">Kontakt</h2>
+                <p class="section-intro">
+                    Sie haben Fragen oder möchten einen Termin vereinbaren? Wir freuen uns auf Ihre Nachricht.
+                </p>
+
+                <div class="contact">
+
+                    <!-- Linke Spalte: Kontaktdaten -->
+                    <div class="contact-info">
+                        <div class="info-item">
+                            <span class="info-icon" aria-hidden="true">📞</span>
+                            <div>
+                                <h3>Telefon</h3>
+                                <a href="tel:0123456789">0123 456789</a>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-icon" aria-hidden="true">✉️</span>
+                            <div>
+                                <h3>E-Mail</h3>
+                                <a href="mailto:info@autofix.at">info@autofix.at</a>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-icon" aria-hidden="true">📍</span>
+                            <div>
+                                <h3>Adresse</h3>
+                                <address>Musterstraße 12<br>6020 Innsbruck</address>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Rechte Spalte: Kontaktformular
+                         Hinweis: Ohne Server öffnet das Formular das E-Mail-Programm
+                         des Besuchers (mailto). Für den echten Versand später die
+                         "action" auf ein Formular-Skript oder einen Formular-Dienst ändern. -->
+                    <form class="contact-form" action="mailto:info@autofix.at" method="post" enctype="text/plain">
+                        <label for="name">Name</label>
+                        <input type="text" id="name" name="Name" placeholder="Ihr Name" required>
+
+                        <label for="email">E-Mail</label>
+                        <input type="email" id="email" name="E-Mail" placeholder="ihre@email.at" required>
+
+                        <label for="nachricht">Nachricht</label>
+                        <textarea id="nachricht" name="Nachricht" rows="5" placeholder="Wie können wir Ihnen helfen?" required></textarea>
+
+                        <button type="submit" class="btn">Nachricht senden</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- =====================================================
+         FUSSBEREICH
+         ===================================================== -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 AutoFix – Kfz-Meisterwerkstatt · Musterstraße 12, 6020 Innsbruck</p>
+        </div>
+    </footer>
+
+</body>
+</html>
