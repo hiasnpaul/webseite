@@ -1,6 +1,6 @@
 # Kunden-Webseiten
 
-Jeder Kunde hat einen eigenen Ordner unter `kunden/<name>/`. Die Seiten entstehen automatisch aus Kundenmails an **paulauer000+webseite@gmail.com** (geplante Aufgabe, täglich ca. 17 Uhr).
+Jeder Kunde hat einen eigenen Ordner unter `kunden/<name>/`. Die Seiten entstehen automatisch aus Kundenmails an **paulauer000@gmail.com**. Eine geplante Aufgabe sucht täglich gegen 17 Uhr im Posteingang nach Webseiten-Anfragen. Änderungswünsche einfach an sich selbst weiterleiten.
 
 - **Vorschau (gratis, GitHub Pages):** `https://hiasnpaul.github.io/webseite/kunden/<name>/`
 - **Mit eigener Domain (gratis, Cloudflare Pages):** Anleitung unten
